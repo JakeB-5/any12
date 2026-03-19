@@ -1,0 +1,30 @@
+{
+  "name": "anyview",
+  "version": "1.0.0",
+  "description": "A terminal dashboard CLI that visualizes real-time global data - weather, crypto prices, and country information",
+  "main": "dist/index.js",
+  "bin": {
+    "anyview": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": ["cli", "dashboard", "weather", "crypto", "terminal", "visualization"],
+  "author": "anylabs",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.0",
+    "chalk": "^4.1.2",
+    "cli-table3": "^0.6.5",
+    "commander": "^12.1.0",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0",
+    "ts-node": "^10.9.2"
+  }
+}

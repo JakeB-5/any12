@@ -1,6 +1,7 @@
 import axios from 'axios';
 import chalk from 'chalk';
 import Table from 'cli-table3';
+import { Command } from 'commander';
 import ora from 'ora';
 import { header, formatNumber, colorPercent, sparkline, errorMsg } from '../utils/format';
 
@@ -20,7 +21,7 @@ interface CoinData {
   };
 }
 
-export function registerCryptoCommand(program: any): void {
+export function registerCryptoCommand(program: Command): void {
   program
     .command('crypto')
     .description('Show top cryptocurrencies from CoinGecko')
@@ -74,10 +75,10 @@ export function registerCryptoCommand(program: any): void {
         }
 
         console.log(table.toString());
-      } catch (err: any) {
+      } catch (err: unknown) {
         spinner.stop();
-        console.error(errorMsg(`Failed to fetch crypto data: ${err.message}`));
-        process.exit(1);
+        const message = err instanceof Error ? err.message : String(err);
+        console.error(errorMsg(`Failed to fetch crypto data: ${message}`));
       }
     });
 }

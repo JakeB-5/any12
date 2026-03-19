@@ -1,6 +1,7 @@
 import axios from 'axios';
 import chalk from 'chalk';
 import Table from 'cli-table3';
+import { Command } from 'commander';
 import ora from 'ora';
 import { header, label, formatNumber, errorMsg } from '../utils/format';
 
@@ -99,14 +100,14 @@ async function fetchByName(name: string): Promise<void> {
       console.log(chalk.yellow(`\nFound ${countries.length} matches:\n`));
       displayCountryList(countries);
     }
-  } catch (err: any) {
+  } catch (err: unknown) {
     spinner.stop();
-    if (err.response?.status === 404) {
+    if (axios.isAxiosError(err) && err.response?.status === 404) {
       console.error(errorMsg(`No country found matching "${name}"`));
     } else {
-      console.error(errorMsg(`Failed to fetch country data: ${err.message}`));
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(errorMsg(`Failed to fetch country data: ${message}`));
     }
-    process.exit(1);
   }
 }
 
@@ -123,18 +124,18 @@ async function fetchByRegion(region: string): Promise<void> {
 
     console.log('\n' + header(`Countries in ${region}`));
     displayCountryList(countries);
-  } catch (err: any) {
+  } catch (err: unknown) {
     spinner.stop();
-    if (err.response?.status === 404) {
+    if (axios.isAxiosError(err) && err.response?.status === 404) {
       console.error(errorMsg(`No countries found for region "${region}"`));
     } else {
-      console.error(errorMsg(`Failed to fetch region data: ${err.message}`));
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(errorMsg(`Failed to fetch region data: ${message}`));
     }
-    process.exit(1);
   }
 }
 
-export function registerCountriesCommand(program: any): void {
+export function registerCountriesCommand(program: Command): void {
   program
     .command('countries <name>')
     .description('Fetch country information from REST Countries API')

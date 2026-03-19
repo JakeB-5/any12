@@ -1,5 +1,6 @@
 import axios from 'axios';
 import chalk from 'chalk';
+import { Command } from 'commander';
 import ora from 'ora';
 import { header, label, errorMsg } from '../utils/format';
 
@@ -108,7 +109,7 @@ async function fetchWeather(city: string): Promise<void> {
   }
 }
 
-export function registerWeatherCommand(program: any): void {
+export function registerWeatherCommand(program: Command): void {
   program
     .command('weather <city>')
     .description('Fetch and display current weather for a city')

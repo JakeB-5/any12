@@ -23,6 +23,7 @@ export function colorPercent(value: number): string {
 }
 
 export function sparkline(data: number[]): string {
+  if (data.length === 0) return '';
   const chars = '▁▂▃▄▅▆▇█';
   const min = Math.min(...data);
   const max = Math.max(...data);
